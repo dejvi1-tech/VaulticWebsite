@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://vaulticphoto.netlify.app/</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vaulticphoto.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://vaulticphoto.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vaulticphoto.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://vaulticphoto.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vaulticphoto.netlify.app/"/>
+  </url>
+  <url>
+    <loc>https://vaulticphoto.netlify.app/de/</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vaulticphoto.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://vaulticphoto.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vaulticphoto.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://vaulticphoto.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vaulticphoto.netlify.app/"/>
+  </url>
+  <url>
+    <loc>https://vaulticphoto.netlify.app/privacy</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vaulticphoto.netlify.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://vaulticphoto.netlify.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vaulticphoto.netlify.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://vaulticphoto.netlify.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vaulticphoto.netlify.app/privacy"/>
+  </url>
+  <url>
+    <loc>https://vaulticphoto.netlify.app/de/privacy</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vaulticphoto.netlify.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://vaulticphoto.netlify.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vaulticphoto.netlify.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://vaulticphoto.netlify.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vaulticphoto.netlify.app/privacy"/>
+  </url>
+  <url>
+    <loc>https://vaulticphoto.netlify.app/support</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vaulticphoto.netlify.app/support"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://vaulticphoto.netlify.app/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vaulticphoto.netlify.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://vaulticphoto.netlify.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vaulticphoto.netlify.app/support"/>
+  </url>
+  <url>
+    <loc>https://vaulticphoto.netlify.app/de/support</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vaulticphoto.netlify.app/support"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://vaulticphoto.netlify.app/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vaulticphoto.netlify.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://vaulticphoto.netlify.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vaulticphoto.netlify.app/support"/>
+  </url>
+  <url>
+    <loc>https://vaulticphoto.netlify.app/terms</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vaulticphoto.netlify.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://vaulticphoto.netlify.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vaulticphoto.netlify.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://vaulticphoto.netlify.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vaulticphoto.netlify.app/terms"/>
+  </url>
+  <url>
+    <loc>https://vaulticphoto.netlify.app/de/terms</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vaulticphoto.netlify.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://vaulticphoto.netlify.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vaulticphoto.netlify.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://vaulticphoto.netlify.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vaulticphoto.netlify.app/terms"/>
+  </url>
+</urlset>

@@ -1,0 +1,13 @@
+{
+  "name": "vaultic-website",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Marketing site for Vaultic — private photo & file vault for iPhone.",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node build.js && node tools/serve.js",
+    "assets": "python3 tools/build-assets.py"
+  },
+  "engines": { "node": ">=18" }
+}

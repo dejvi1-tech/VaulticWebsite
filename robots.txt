@@ -1,0 +1,6 @@
+# Vaultic — https://vaulticphoto.netlify.app
+User-agent: *
+Allow: /
+
+# A handful of static pages per language. No query strings, no crawl traps.
+Sitemap: https://vaulticphoto.netlify.app/sitemap.xml
