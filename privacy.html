@@ -59,7 +59,7 @@
     </nav>
 
     <div class="nav__actions">
-      
+
 <div class="lang" role="group" aria-label="Language">
   <a href="/privacy" hreflang="en" lang="en" aria-label="English" aria-current="true"><span aria-hidden="true">EN</span></a><a href="/de/privacy" hreflang="de" lang="de" aria-label="Deutsch"><span aria-hidden="true">DE</span></a>
 </div>
@@ -87,85 +87,79 @@
   <div class="shell phero__inner">
     <p class="eyebrow">Legal</p>
     <h1 class="phero__title">Privacy Policy</h1>
-    <p class="phero__lead">No Vaultic-operated vault server, no account, no analytics SDK of our own — and a plain list of everything that does reach the network.</p>
-    <p class="phero__meta">Last updated: September 2026</p>
+    <p class="phero__lead">Your local vault works without an account. Vaultic Cloud is an optional paid backup service.</p>
+    <p class="phero__meta">Last updated: December 2026</p>
   </div>
 </section><div class="shell doc">
-       
+
 <nav class="toc" aria-label="On this page">
   <h2 class="toc__title">On this page</h2>
   <ul>
-    <li><a href="#summary">Summary</a></li><li><a href="#collect">What we collect</a></li><li><a href="#network">When Vaultic uses the network</a></li><li><a href="#automatic">The two automatic paths</a></li><li><a href="#advertising">Advertising</a></li><li><a href="#choices">Your advertising choices</a></li><li><a href="#where">Where your data lives</a></li><li><a href="#crypto">Cryptography and third-party SDKs</a></li><li><a href="#website">This website</a></li><li><a href="#rights">Your rights</a></li><li><a href="#contact">Changes and contact</a></li>
+    <li><a href="#summary">Your local vault</a></li><li><a href="#collect">Cloud account and security</a></li><li><a href="#network">Encrypted backup and recovery</a></li><li><a href="#where">Retention and deletion</a></li><li><a href="#automatic">Purchases</a></li><li><a href="#advertising">Ads and privacy choices</a></li><li><a href="#browser">Private browsing</a></li><li><a href="#website">This website</a></li><li><a href="#rights">Your rights</a></li><li><a href="#contact">Changes and contact</a></li>
   </ul>
 </nav>
-       
+
 <div class="prose">
-  
+
   <section class="prose__block" id="summary">
-    <h2>Summary</h2>
-    <p>There is <strong>no Vaultic-operated vault server</strong>. We run no backend that receives, stores or processes your vault, and there is no account. We do not receive or store your personal data, and Vaultic contains no analytics, telemetry or crash-reporting SDK of its own. Your vault files are encrypted on your device and are <strong>never used for advertising</strong>.</p><p>The free version shows one banner ad from Google Mobile Ads (AdMob). Vaultic Pro and Lifetime remove ads.</p><p>Vaultic is <strong>not</strong> an offline-only app, and we won&#39;t describe it as one. It reaches the network in five places: three when you ask, two on their own.</p>
-    
-    
+    <h2>Your local vault</h2>
+    <p>Vaultic encrypts imported files and previews on your device. Face ID or Touch ID returns an authentication result to the app. We do not receive a face or fingerprint template. You choose when to export files or transfer an encrypted copy to a paired device over the local network.</p><p>Buying a plan or signing in does not start a backup. Choose Back Up Now or enable Automatic Backup in Settings → Vaultic Cloud. You can turn off automatic or cellular uploads separately.</p>
+
+
   </section>
   <section class="prose__block" id="collect">
-    <h2>What we collect</h2>
-    <p><strong>We collect nothing ourselves.</strong> We have no server, so we receive and store no personal data, usage data, analytics, crash reports or identifiers from the app.</p><p>Two third parties receive information directly, neither of which is us:</p>
-    <ul><li><strong>RevenueCat</strong> — tells Vaultic whether Pro is active and supplies the plans and prices the paywall shows. It receives a random identifier it generates for this install, plus your purchase history from Apple. Never your PIN, your filenames or anything in your vault.</li><li><strong>Google Mobile Ads</strong> (free version only) — collects device, network and advertising-related information directly for Google to serve and measure ads. Never your vault contents.</li></ul>
-    <p>If you have enabled Apple&#39;s “Share With App Developers” setting, iOS may deliver aggregated performance and crash diagnostics to Apple&#39;s developer tools. That is an Apple mechanism you control in iOS Settings; it never includes vault contents, filenames or keys, and Vaultic plays no part in sending it.</p>
+    <h2>Cloud account and security</h2>
+    <p>Sign in with Apple provides an app-specific identifier. We store a protected identifier and lookup hash, session and authorization records, device identifiers and labels, public keys, last activity, subscription references and quota. Cloudflare runs the API and database. For authentication, rate limiting and abuse prevention, requests expose IP addresses and the service records security events, timestamps and keyed IP hashes.</p>
+
+
   </section>
   <section class="prose__block" id="network">
-    <h2>When Vaultic uses the network</h2>
-    <p>Three paths are initiated by you:</p>
-    <ul><li><strong>Private Browser.</strong> Loads the pages you request directly from those websites, as any browser does. Vaultic uses a non-persistent session, so cookies, cache and history from that session are not retained inside Vaultic once it ends, and a built-in rule list blocks common third-party trackers. This reduces the traces kept <em>inside Vaultic</em>. It does not make you anonymous to the websites you visit, your internet provider, your network operator or anyone else on the path.</li><li><strong>Encrypted iCloud Backup</strong> (optional, Pro). Your vault is exported as an AES-256-GCM encrypted archive and uploaded to <em>your own</em> iCloud Drive. Apple&#39;s servers hold only opaque ciphertext; the decryption key never leaves your device. Off unless you turn it on.</li><li><strong>Device Transfer</strong> (optional, Pro). Sends an encrypted copy directly to another device you pair with, over your local network only. Both devices confirm a one-time code first. It does not route through the internet or any server.</li></ul>
-    <p>Two run without you asking:</p>
-  </section>
-  <section class="prose__block" id="automatic">
-    <h2>The two automatic paths</h2>
-    
-    <ul><li><strong>Purchases and Pro status.</strong> Handled by Apple&#39;s StoreKit and by RevenueCat. On every launch and every return to the foreground, Vaultic asks RevenueCat what you own. Vaultic never sees your payment details — those stay with Apple.</li><li><strong>Advertising</strong> (free version only). One banner from Google Mobile Ads, plus the consent form that goes with it. Vaultic Pro and Lifetime never start the ad SDK at all.</li></ul>
-    <p>A build-phase script fails the build if a general-purpose networking API (URLSession, CFNetwork and similar) or any known analytics, telemetry or crash-reporting SDK appears anywhere in the source, and it confines each path above — advertising included — to the single part of the code that owns it. The same script bans the advertising identifier everywhere in our own code and rejects any ad-targeting field.</p>
-  </section>
-  <section class="prose__block" id="advertising">
-    <h2>Advertising</h2>
-    <p>The free version displays one banner from <strong>Google AdMob</strong>, on the Vault and Documents screens only, never over the lock screen. Google may collect and process device, network and advertising-related information to deliver and measure ads, under its own policies — see <a href="https://policies.google.com/privacy" rel="noopener">Google&#39;s Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from apps that use its services</a>.</p><p><strong>Your vault is never used for advertising.</strong> Every ad request Vaultic makes is bare: no keywords, no content URL, no custom targeting and no identifier supplied by us. None of the following is sent to Google:</p>
-    <ul><li>Vault photos, videos and documents</li><li>Album names</li><li>Your PIN</li><li>Your recovery key or other recovery information</li><li>Private Browser URLs</li></ul>
-    <p>Where you allow it, ads may be personalised. Where you do not, Google serves another eligible ad mode. How you are asked depends on where you are:</p>
-  </section>
-  <section class="prose__block" id="choices">
-    <h2>Your advertising choices</h2>
-    
-    <ul><li><strong>European Economic Area, UK and Switzerland.</strong> Google&#39;s User Messaging Platform — Google&#39;s certified consent management platform — presents Google&#39;s own consent message before any ad is requested. Reopen it any time from <strong>Settings → Privacy Choices</strong> in the app.</li><li><strong>United States.</strong> Where state privacy laws apply, the same Google message presents your state privacy choices, including choices about the sale or sharing of personal information for advertising.</li><li><strong>App Tracking Transparency (iOS).</strong> A personalised ad counts as tracking under Apple&#39;s rules, so the free version shows Apple&#39;s tracking prompt. Declining costs you nothing: Google simply requests ads without your device&#39;s advertising identifier, which Vaultic&#39;s own code never reads. Change your answer in iOS <strong>Settings → Privacy &amp; Security → Tracking</strong>.</li></ul>
-    <p>Vaultic Pro and Lifetime never request an ad, so they are never asked for advertising consent and never see Apple&#39;s tracking prompt.</p>
+    <h2>Encrypted backup and recovery</h2>
+    <p>Files, including photos, videos, documents, previews and their private metadata, are encrypted before upload to private Backblaze B2 storage. Vaultic Cloud manages encrypted backup manifests, object identifiers, sizes, upload progress and backup times. The service does not receive the unwrapped vault key.</p><p>Cloud Recovery needs the same Apple Account, iCloud Keychain and your separate Recovery PIN. When enabled, one recovery component syncs via iCloud Keychain. Vaultic Cloud stores the other protected component and a PIN verifier, and limits failed attempts. Your local unlock PIN and 24-word Recovery Key are separate. Support cannot reset them.</p>
+
+
   </section>
   <section class="prose__block" id="where">
-    <h2>Where your data lives</h2>
-    <p>All encrypted files, metadata and keys live entirely on your device:</p>
-    <ul><li>Encrypted blobs: <code class="code">Library/Application Support/vault-real/blobs/</code></li><li>Encrypted metadata: <code class="code">Library/Application Support/vault-real/vault.sqlite</code></li><li>Master key (wrapped): iOS Keychain under <code class="code">kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code></li></ul>
-    <p>That Keychain attribute prevents iCloud Keychain sync and backup, and prevents the key from being restored to a different device. Every file is written with <code class="code">NSFileProtectionComplete</code>, so iOS keeps it unreadable while the device is locked.</p><p>Vaultic does not sync your vault to iCloud automatically: the local database opts out of iCloud (<code class="code">cloudKitDatabase: .none</code>), and vault files live in Application Support, which is not automatically iCloud-backed. Local backups via iTunes or Finder may include the encrypted blobs, but the master key stays in the Keychain, which is excluded from unencrypted device backups — the blobs are useless without it.</p><p><strong>Two secrets, stored two different ways.</strong> The master key is device-only and never leaves this device. The <strong>backup passphrase</strong> — which exists only if you turn on encrypted iCloud backup — is stored separately in your <strong>iCloud Keychain</strong>, which does synchronise, so the same backup can be restored on your other Apple devices. It is never written inside the archive itself, so anyone holding only the backup file cannot open it.</p>
+    <h2>Retention and deletion</h2>
+    <p>We retain the account while you use the service and encrypted backups while needed for restore. When paid access ends, new backups stop. The scheduled retention period is 180 days from the end of the paid period. Renewing before the deadline keeps your backup available. Processing can take longer. If deletion is delayed, contact support. You can request deletion earlier. Keep an independent export.</p><p>In Settings → Vaultic Cloud, Delete Cloud Data requests removal of the backup and keeps the account. Delete Cloud Account requires a fresh Apple confirmation and requests removal of the account, devices, recovery records and backups, including object versions and unfinished uploads. The service requests revocation of Sign in with Apple. A receipt means the server accepted the request. Cleanup continues even if you close the app and may take time or require retries.</p><p>Cloud deletion leaves local files intact. Signing out or deleting the app does not delete the Cloud account. Cancel billing separately in iOS Settings → Apple Account → Subscriptions.</p><p>Limited deletion receipts, security logs and transaction references may remain for verification, fraud prevention or legal obligations. Apple and payment service records are subject to their own retention rules.</p>
+
+
   </section>
-  <section class="prose__block" id="crypto">
-    <h2>Cryptography and third-party SDKs</h2>
-    <p>The cryptographic core uses only Apple-provided frameworks (CryptoKit, CommonCrypto): AES-GCM 256-bit encryption, PBKDF2-HMAC-SHA256 key derivation at 200,000 iterations, and SHA-256 integrity verification. No proprietary encryption is implemented.</p><p>Vaultic ships three third-party SDKs and no others:</p>
-    <ul><li><strong>RevenueCat</strong> — purchases and entitlements, in every version.</li><li><strong>Google Mobile Ads SDK</strong> (AdMob) — the banner, free version only.</li><li><strong>Google User Messaging Platform</strong> — the consent and privacy-choice messages, free version only.</li></ul>
-    <p>There is no ad mediation and no other ad network. Beyond those three, Vaultic contains no analytics libraries and no attribution frameworks, and we switch off the ad SDK&#39;s own crash reporting.</p>
+  <section class="prose__block" id="automatic">
+    <h2>Purchases</h2>
+    <p>Apple handles payments. Apple and RevenueCat check purchases automatically and process app user and transaction identifiers, products, subscription status, dates and technical request data. Vaultic uses these records to validate access and prevent misuse. RevenueCat also uses purchase history to provide subscription analytics in our dashboard. We do not receive your card number.</p><p><a href="https://www.revenuecat.com/privacy/" rel="noopener">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a></p>
+
+
+  </section>
+  <section class="prose__block" id="advertising">
+    <h2>Ads and privacy choices</h2>
+    <p>On the free tier, Google Mobile Ads and its consent service may process IP address, approximate location, device and advertising identifiers, ad impressions, interactions, performance, crash and diagnostic data for consent, ad delivery, measurement, analytics and fraud prevention. With tracking permission, device identifiers may be used for tracking across apps and websites. Vault contents, PINs and browsing history are not supplied for ad targeting.</p><p>Where available, use Settings → Privacy Choices to revisit consent. Manage tracking separately in iOS Settings → Privacy &amp; Security → Tracking. Refusing tracking does not block the vault.</p><p><a href="https://policies.google.com/privacy" rel="noopener">Google</a></p>
+
+
+  </section>
+  <section class="prose__block" id="browser">
+    <h2>Private browsing</h2>
+    <p>The Private Browser uses a temporary session. Websites, search providers and network operators may see requests, queries or your IP address. Closing the session clears temporary browsing state. Bookmarks you save retain the title and address encrypted locally until removed. Remove saved links separately in Private Bookmarks. The browser does not import web media into your vault.</p>
+
+
   </section>
   <section class="prose__block" id="website">
     <h2>This website</h2>
-    <p>Everything above is about the app. This section is about the site you are reading, which is a separate thing.</p><p>The pages load <strong>no third-party scripts, fonts, stylesheets, embedded media, tag managers or analytics</strong>, and set <strong>no cookies</strong>. Nothing is written to local storage, and there is no service worker. Every request a page makes goes to this site&#39;s own domain; verified by loading each page with an empty cache and recording every request it produced.</p><p>What the site cannot avoid sending is the request itself. It is hosted by <strong>Netlify</strong> (Netlify, Inc., United States), and like any web host its servers receive the IP address, the requested URL, the browser&#39;s user agent and the time of each request in order to deliver the page. That processing is Netlify&#39;s, under <a href="https://www.netlify.com/privacy/" rel="noopener">its own privacy policy</a>.</p><p>Links that leave the site — the App Store, Apple&#39;s licence, Google&#39;s policies — take you to those companies, which then see you as a visitor in the ordinary way. The site sends them a <code class="code">strict-origin-when-cross-origin</code> referrer, meaning they learn you came from this domain but not which page. Email links open your own mail app; nothing is transmitted until you send the message.</p>
-    
-    
+    <p>What the site cannot avoid sending is the request itself. It is hosted by <strong>Netlify</strong> (Netlify, Inc., United States), and like any web host its servers receive the IP address, the requested URL, the browser&#39;s user agent and the time of each request in order to deliver the page. That processing is Netlify&#39;s, under <a href="https://www.netlify.com/privacy/" rel="noopener">its own privacy policy</a>.</p>
+
+
   </section>
   <section class="prose__block" id="rights">
     <h2>Your rights</h2>
-    <p>Privacy laws such as the GDPR give you rights to access, correct, export and delete personal data held about you. We hold none: there is no account, no server and no record of you. Deleting the app removes your vault from the device, and <strong>Settings → Erase Vault</strong> additionally clears the Keychain entries.</p><p>For data held by Apple, RevenueCat or Google as a result of purchases or advertising, those companies act under their own policies, and their own tools are the way to exercise those rights.</p><p>Vaultic includes a browser with unrestricted access to the web and is rated accordingly on the App Store. It is not directed at children, and we do not knowingly collect personal information from children.</p>
-    
-    
+    <p>When you email support, we receive your address, message and attachments. We keep them to resolve your request and handle follow-up. Never send PINs, keys or private media. Providers may process data outside your country, including in the US. Contact us for details about transfers and safeguards.</p><p>Depending on local law, you can request access, correction, export, restriction or deletion, object to processing, withdraw consent and complain to a data protection authority. Contact support below. We may need to verify your identity.</p>
+
+
   </section>
   <section class="prose__block" id="contact">
     <h2>Changes and contact</h2>
-    <p>If this policy changes, the updated version will be posted at this URL with a new date. We will not retroactively reduce your privacy protections.</p><p>Questions? See our <a href="/support">support page</a> or email <a href="mailto:support@vaulticapp.com">support@vaulticapp.com</a>.</p>
-    
-    
+    <p>Vaultic is offered by Dejvi Kacollja. Contact us for privacy requests at the address below.</p><p>If this policy changes, the updated version will be posted at this URL with a new date. We will not retroactively reduce your privacy protections.</p><p>Questions? See our <a href="/support">support page</a> or email <a href="mailto:support@vaulticapp.com">support@vaulticapp.com</a>.</p>
+
+
   </section>
 </div>
      </div>
@@ -186,7 +180,7 @@
     </div>
 
     <div class="footer__cols">
-      
+
       <div class="footer__col">
         <h2 class="footer__title">Product</h2>
         <ul>

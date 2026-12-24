@@ -27,7 +27,7 @@ const legalPage = ({ locale, copy, doc, route, meta }) => ({
       eyebrow: doc.eyebrow,
       title: doc.title,
       lead: doc.lead,
-      meta: `${copy.ui.lastUpdated}: ${site.legalUpdated[locale.code]}`,
+      meta: `${copy.ui.lastUpdated}: ${route === "/privacy" ? (locale.code === "de" ? "Dezember 2026" : "December 2026") : site.legalUpdated[locale.code]}`,
     }),
     `<div class="shell doc">
        ${tableOfContents(doc.blocks, copy.ui.onThisPage)}

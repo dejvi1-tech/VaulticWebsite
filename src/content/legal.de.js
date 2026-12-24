@@ -1,156 +1,92 @@
-/**
- * Datenschutz, Nutzungsbedingungen und Hilfe-FAQ — Deutsch.
- *
- * Inhaltsgleich mit `legal.en.js`. Der Datenschutztext nennt alle fünf
- * Netzwerkwege der App, einschließlich der beiden, die ohne Zutun laufen
- * (Kauf- und Berechtigungsprüfung über Apple und RevenueCat sowie Werbung in
- * der kostenlosen Version).
- */
 import { site } from "../site.config.js";
 
 export const privacy = {
   eyebrow: "Rechtliches",
   title: "Datenschutzerklärung",
-  lead:
-    "Kein von Vaultic betriebener Tresor-Server, kein Konto, kein eigenes Analyse-SDK — und eine vollständige Liste dessen, was das Netzwerk doch erreicht.",
+  lead: "Der lokale Tresor funktioniert ohne Konto. Vaultic Cloud ist ein optionaler kostenpflichtiger Backup-Dienst.",
   blocks: [
     {
       id: "summary",
-      h2: "Kurzfassung",
+      h2: "Dein lokaler Tresor",
       p: [
-        "Es gibt **keinen von Vaultic betriebenen Tresor-Server**. Wir betreiben kein Backend, das deinen Tresor empfängt, speichert oder verarbeitet, und es gibt kein Konto. Wir erhalten und speichern keine personenbezogenen Daten, und Vaultic enthält kein eigenes SDK für Analyse, Telemetrie oder Absturzberichte. Deine Tresordateien werden auf deinem Gerät verschlüsselt und **nie für Werbung verwendet**.",
-        "Die kostenlose Version zeigt ein Werbebanner von Google Mobile Ads (AdMob). Vaultic Pro und Lifetime entfernen die Werbung.",
-        "Vaultic ist **keine** reine Offline-App, und wir stellen sie auch nicht so dar. Die App erreicht das Netzwerk an fünf Stellen: drei auf deine Anforderung, zwei von selbst.",
-      ],
+        "Vaultic verschlüsselt importierte Dateien und Vorschauen auf deinem Gerät. Face ID oder Touch ID meldet der App das Ergebnis der Prüfung. Wir erhalten keine Gesichts- oder Fingerabdruckdaten. Du entscheidest, wann du Dateien exportierst oder eine verschlüsselte Kopie über das lokale Netzwerk an ein gekoppeltes Gerät überträgst.",
+        "Ein Kauf oder eine Anmeldung startet kein Backup. Wähle in den Einstellungen unter Vaultic Cloud ein einmaliges Backup oder aktiviere automatische Backups. Automatische Backups und mobile Daten lassen sich getrennt ausschalten."
+      ]
     },
     {
       id: "collect",
-      h2: "Was wir erheben",
+      h2: "Cloud-Konto und Sicherheit",
       p: [
-        "**Wir selbst erheben nichts.** Wir haben keinen Server und erhalten deshalb keine personenbezogenen Daten, keine Nutzungsdaten, keine Analysen, keine Absturzberichte und keine Kennungen aus der App.",
-        "Zwei Dritte erhalten unmittelbar Informationen — keiner davon sind wir:",
-      ],
-      ul: [
-        "**RevenueCat** — teilt Vaultic mit, ob Pro aktiv ist, und liefert die Tarife und Preise für die Kaufseite. RevenueCat erhält eine zufällige Kennung, die es für diese Installation erzeugt, sowie deine Kaufhistorie von Apple. Niemals deine PIN, deine Dateinamen oder Inhalte aus deinem Tresor.",
-        "**Google Mobile Ads** (nur kostenlose Version) — erhebt Geräte-, Netzwerk- und werbebezogene Informationen unmittelbar für Google, um Anzeigen auszuliefern und zu messen. Niemals Inhalte aus deinem Tresor.",
-      ],
-      after: [
-        "Wenn du in den iOS-Einstellungen „Mit App-Entwicklern teilen“ aktiviert hast, kann iOS aggregierte Leistungs- und Absturzdiagnosen an Apples Entwicklerwerkzeuge übermitteln. Das ist ein Mechanismus von Apple, den du selbst steuerst; er enthält nie Tresorinhalte, Dateinamen oder Schlüssel, und Vaultic ist an der Übermittlung nicht beteiligt.",
-      ],
+        "„Mit Apple anmelden“ liefert eine appbezogene Kennung. Wir speichern die geschützte Kennung und einen Suchhash, Sitzungs- und Autorisierungsdaten, Gerätekennungen und -namen, öffentliche Schlüssel, letzte Aktivität, Aboreferenzen und Speicherlimit. Cloudflare betreibt API und Datenbank. Bei Anfragen ist die IP-Adresse sichtbar. Zum Schutz vor Missbrauch und zur Begrenzung von Anfragen erfassen wir Sicherheitsereignisse, Zeitpunkte und mit einem Schlüssel gehashte IP-Adressen."
+      ]
     },
     {
       id: "network",
-      h2: "Wann Vaultic das Netzwerk nutzt",
-      p: ["Drei Wege startest du selbst:"],
-      ul: [
-        "**Privater Browser.** Lädt die Seiten, die du aufrufst, direkt von diesen Websites — wie jeder Browser. Vaultic verwendet eine nicht persistente Sitzung: Cookies, Cache und Verlauf dieser Sitzung bleiben nach ihrem Ende nicht in Vaultic erhalten, und eine eingebaute Regelliste blockiert gängige Tracker von Dritten. Das verringert die Spuren *innerhalb von Vaultic*. Es macht dich nicht anonym gegenüber den besuchten Websites, deinem Internetanbieter, deinem Netzbetreiber oder anderen auf dem Übertragungsweg.",
-        "**Verschlüsseltes iCloud-Backup** (optional, Pro). Dein Tresor wird als AES-256-GCM-verschlüsseltes Archiv exportiert und in *deine eigene* iCloud Drive geladen. Apples Server halten ausschließlich undurchsichtigen Geheimtext; der Entschlüsselungsschlüssel verlässt dein Gerät nie. Standardmäßig aus.",
-        "**Geräteübertragung** (optional, Pro). Sendet eine verschlüsselte Kopie direkt an ein Gerät, mit dem du dich koppelst — ausschließlich über dein lokales Netzwerk. Beide Geräte bestätigen zuvor einen Einmalcode. Es führt kein Weg über das Internet oder einen Server.",
-      ],
-      after: ["Zwei Wege laufen ohne dein Zutun:"],
-    },
-    {
-      id: "automatic",
-      h2: "Die beiden automatischen Wege",
-      ul: [
-        "**Käufe und Pro-Status.** Abgewickelt über Apples StoreKit und RevenueCat. Bei jedem Start und bei jeder Rückkehr in den Vordergrund fragt Vaultic bei RevenueCat ab, was du besitzt. Vaultic sieht deine Zahlungsdaten nie — die bleiben bei Apple.",
-        "**Werbung** (nur kostenlose Version). Ein Banner von Google Mobile Ads samt zugehörigem Einwilligungsdialog. Vaultic Pro und Lifetime starten das Werbe-SDK überhaupt nicht.",
-      ],
-      after: [
-        "Ein Skript in der Build-Phase bricht den Build ab, sobald eine allgemeine Netzwerk-API (URLSession, CFNetwork und Ähnliches) oder ein bekanntes SDK für Analyse, Telemetrie oder Absturzberichte irgendwo im Quellcode auftaucht. Dasselbe Skript beschränkt jeden der oben genannten Wege — Werbung eingeschlossen — auf genau den Codeteil, der dafür zuständig ist, verbietet die Werbekennung in unserem gesamten eigenen Code und weist jedes Targeting-Feld zurück.",
-      ],
-    },
-    {
-      id: "advertising",
-      h2: "Werbung",
+      h2: "Verschlüsseltes Backup und Wiederherstellung",
       p: [
-        "Die kostenlose Version zeigt ein Banner von **Google AdMob**, ausschließlich im Tresor und in den Dokumenten, nie über dem Sperrbildschirm. Google kann Geräte-, Netzwerk- und werbebezogene Informationen erheben und verarbeiten, um Anzeigen auszuliefern und zu messen — nach eigenen Richtlinien, siehe [Datenschutzerklärung von Google](https://policies.google.com/privacy) und [wie Google Daten aus Apps verwendet, die seine Dienste nutzen](https://policies.google.com/technologies/partner-sites).",
-        "**Dein Tresor wird nie für Werbung verwendet.** Jede Werbeanfrage von Vaultic ist leer: keine Schlagwörter, keine Inhalts-URL, kein eigenes Targeting und keine von uns gelieferte Kennung. Nichts davon geht an Google:",
-      ],
-      ul: [
-        "Fotos, Videos und Dokumente aus dem Tresor",
-        "Albumnamen",
-        "Deine PIN",
-        "Dein Wiederherstellungsschlüssel und andere Wiederherstellungsdaten",
-        "URLs aus dem privaten Browser",
-      ],
-      after: [
-        "Wo du es erlaubst, kann Werbung personalisiert sein. Wo nicht, liefert Google eine andere zulässige Anzeigenform aus. Wie du gefragt wirst, hängt von deinem Standort ab:",
-      ],
-    },
-    {
-      id: "choices",
-      h2: "Deine Werbeeinstellungen",
-      ul: [
-        "**Europäischer Wirtschaftsraum, Vereinigtes Königreich und Schweiz.** Googles User Messaging Platform — Googles zertifizierte Consent-Management-Plattform — zeigt Googles eigene Einwilligungsmeldung, bevor überhaupt eine Anzeige angefragt wird. Du kannst sie jederzeit über **Einstellungen → Datenschutz-Optionen** in der App erneut öffnen.",
-        "**Vereinigte Staaten.** Wo einzelstaatliche Datenschutzgesetze gelten, zeigt dieselbe Google-Meldung die dortigen Wahlmöglichkeiten, einschließlich der Entscheidung über Verkauf oder Weitergabe personenbezogener Daten zu Werbezwecken.",
-        "**App Tracking Transparency (iOS).** Eine personalisierte Anzeige gilt nach Apples Regeln als Tracking, deshalb zeigt die kostenlose Version Apples Tracking-Abfrage. Eine Ablehnung kostet dich nichts: Google fragt Anzeigen dann ohne die Werbekennung deines Geräts an, die Vaultics eigener Code ohnehin nie ausliest. Ändern kannst du das unter iOS **Einstellungen → Datenschutz & Sicherheit → Tracking**.",
-      ],
-      after: [
-        "Vaultic Pro und Lifetime fragen nie eine Anzeige an und sehen daher weder die Einwilligungsmeldung noch Apples Tracking-Abfrage.",
-      ],
+        "Fotos, Videos, Dokumente, Vorschauen und private Dateiinformationen werden vor dem Hochladen in den privaten Speicher von Backblaze B2 verschlüsselt. Vaultic Cloud verwaltet verschlüsselte Backup-Verzeichnisse, Objektkennungen, Größen, Upload-Fortschritt und Sicherungszeiten. Der Dienst erhält keinen unverschlüsselten Tresorschlüssel.",
+        "Für Cloud Recovery brauchst du denselben Apple Account, den iCloud-Schlüsselbund und deine separate Wiederherstellungs-PIN. Wenn du die Funktion aktivierst, synchronisiert der iCloud-Schlüsselbund einen Teil der Wiederherstellungsdaten. Vaultic Cloud speichert den anderen geschützten Teil und einen PIN-Prüfwert und begrenzt Fehlversuche. Die lokale PIN und der Schlüssel mit 24 Wörtern sind davon unabhängig. Der Support kann sie nicht zurücksetzen."
+      ]
     },
     {
       id: "where",
-      h2: "Wo deine Daten liegen",
+      h2: "Speicherung und Löschung",
       p: [
-        "Alle verschlüsselten Dateien, Metadaten und Schlüssel liegen ausschließlich auf deinem Gerät:",
-      ],
-      ul: [
-        "Verschlüsselte Blobs: `Library/Application Support/vault-real/blobs/`",
-        "Verschlüsselte Metadaten: `Library/Application Support/vault-real/vault.sqlite`",
-        "Hauptschlüssel (umschlossen): iOS-Schlüsselbund unter `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`",
-      ],
-      after: [
-        "Dieses Schlüsselbund-Attribut verhindert die Synchronisation und Sicherung über den iCloud-Schlüsselbund und die Wiederherstellung auf einem anderen Gerät. Jede Datei wird mit `NSFileProtectionComplete` geschrieben, sodass iOS sie bei gesperrtem Gerät unlesbar hält.",
-        "Vaultic synchronisiert deinen Tresor nicht automatisch mit iCloud: Die lokale Datenbank ist ausdrücklich von iCloud ausgenommen (`cloudKitDatabase: .none`), und die Tresordateien liegen in „Application Support“, das nicht automatisch in iCloud gesichert wird. Lokale Backups über iTunes oder den Finder können die verschlüsselten Blobs enthalten; der Hauptschlüssel bleibt im Schlüsselbund, der von unverschlüsselten Gerätesicherungen ausgenommen ist — ohne ihn sind die Blobs wertlos.",
-        "**Zwei Geheimnisse, zwei verschiedene Ablagen.** Der Hauptschlüssel bleibt gerätegebunden und verlässt dieses Gerät nie. Das **Backup-Passwort** — das es nur gibt, wenn du das verschlüsselte iCloud-Backup aktivierst — liegt getrennt davon in deinem **iCloud-Schlüsselbund**, der synchronisiert wird. So lässt sich dasselbe Backup auch auf deinen anderen Apple-Geräten wiederherstellen. Im Archiv selbst steht das Passwort nie, wer also nur die Backup-Datei hat, kann sie nicht öffnen.",
-      ],
+        "Wir speichern das Konto für die Nutzung des Dienstes und verschlüsselte Backups für die Wiederherstellung. Endet der bezahlte Zugang, sind keine neuen Backups möglich. Die reguläre Aufbewahrungsfrist beträgt 180 Tage ab Ende des bezahlten Zeitraums. Bei einer Verlängerung vor Ablauf der Frist bleibt dein Backup verfügbar. Die Bearbeitung kann länger dauern. Wende dich bei Verzögerungen an den Support. Du kannst vorher die Löschung beantragen. Bewahre einen separaten Export auf.",
+        "In den Einstellungen unter Vaultic Cloud beantragst du mit „Cloud-Daten löschen“ die Löschung des Backups. Dein Konto bleibt bestehen. „Cloud-Konto löschen“ erfordert eine erneute Bestätigung über Apple und veranlasst die Löschung von Konto, Geräten, Wiederherstellungsdaten und Backups einschließlich Dateiversionen und unvollständiger Uploads. Der Dienst fordert den Widerruf der Apple-Anmeldung an. Die Eingangsbestätigung zeigt, dass die Anfrage angenommen wurde. Die Bereinigung läuft auch bei geschlossener App weiter und kann Zeit und mehrere Versuche erfordern.",
+        "Beim Löschen in der Cloud bleiben lokale Dateien erhalten. Eine Abmeldung oder Deinstallation löscht das Cloud-Konto nicht. Kündige das Abo separat in den iOS-Einstellungen unter Apple Account → Abonnements.",
+        "Begrenzte Löschbelege, Sicherheitsprotokolle und Transaktionsreferenzen können für Nachweise, Betrugsschutz oder gesetzliche Pflichten erhalten bleiben. Für Zahlungsdaten bei Apple und Dienstleistern gelten deren Aufbewahrungsregeln."
+      ]
     },
     {
-      id: "crypto",
-      h2: "Kryptografie und SDKs von Dritten",
+      id: "automatic",
+      h2: "Käufe",
       p: [
-        "Der kryptografische Kern nutzt ausschließlich Frameworks von Apple (CryptoKit, CommonCrypto): AES-GCM mit 256 Bit, Schlüsselableitung per PBKDF2-HMAC-SHA256 mit 200.000 Iterationen und Integritätsprüfung per SHA-256. Es wird keine eigene Verschlüsselung implementiert.",
-        "Vaultic liefert drei SDKs von Dritten aus und keine weiteren:",
-      ],
-      ul: [
-        "**RevenueCat** — Käufe und Berechtigungen, in jeder Version.",
-        "**Google Mobile Ads SDK** (AdMob) — das Banner, nur in der kostenlosen Version.",
-        "**Google User Messaging Platform** — die Einwilligungs- und Datenschutzmeldungen, nur in der kostenlosen Version.",
-      ],
-      after: [
-        "Es gibt keine Anzeigenvermittlung und kein weiteres Werbenetzwerk. Darüber hinaus enthält Vaultic keine Analysebibliotheken und keine Attributions-Frameworks, und wir schalten die Absturzberichterstattung des Werbe-SDK ab.",
-      ],
+        "Apple wickelt Zahlungen ab. Apple und RevenueCat prüfen Käufe automatisch und verarbeiten App-Nutzer- und Transaktionskennungen, Produkte, Abostatus, Zeitangaben und technische Anfragedaten. Vaultic prüft damit Berechtigungen und verhindert Missbrauch. RevenueCat verwendet den Kaufverlauf auch für Abo-Statistiken in unserem Dashboard. Wir erhalten keine Kartennummer.",
+        "[RevenueCat](https://www.revenuecat.com/privacy/) · [Apple](https://www.apple.com/legal/privacy/)"
+      ]
+    },
+    {
+      id: "advertising",
+      h2: "Werbung und Datenschutzoptionen",
+      p: [
+        "In der Gratisversion können Google Mobile Ads und der Einwilligungsdienst IP-Adresse, ungefähren Standort, Geräte- und Werbekennungen, Anzeigenaufrufe, Interaktionen sowie Leistungs-, Absturz- und Diagnosedaten für Einwilligungen, Werbung, Messung, Analyse und Betrugsschutz verarbeiten. Mit Tracking-Erlaubnis können Gerätekennungen für app- und websiteübergreifendes Tracking genutzt werden. Tresorinhalte, PINs und Browserverlauf werden nicht zur Werbeauswahl übermittelt.",
+        "Öffne, sofern verfügbar, die Datenschutzoptionen in den App-Einstellungen, um deine Einwilligung zu ändern. Tracking verwaltest du in den iOS-Einstellungen unter Datenschutz & Sicherheit → Tracking. Der Tresor funktioniert auch ohne Tracking.",
+        "[Google](https://policies.google.com/privacy)"
+      ]
+    },
+    {
+      id: "browser",
+      h2: "Privates Surfen",
+      p: [
+        "Der private Browser nutzt eine temporäre Sitzung. Websites, Suchanbieter und Netzbetreiber können Anfragen, Suchbegriffe oder deine IP-Adresse sehen. Beim Beenden der Sitzung werden temporäre Browserdaten verworfen. Gespeicherte Lesezeichen behalten Titel und Adresse lokal verschlüsselt, bis du sie löschst. Lösche gespeicherte Links separat in den privaten Lesezeichen. Der Browser importiert keine Webmedien in deinen Tresor."
+      ]
     },
     {
       id: "website",
       h2: "Diese Website",
       p: [
-        "Alles bisher Genannte betrifft die App. Dieser Abschnitt betrifft die Website, die du gerade liest — das ist etwas anderes.",
-        "Die Seiten laden **keine Skripte, Schriften, Stylesheets, eingebetteten Medien, Tag-Manager oder Analysedienste von Dritten** und setzen **keine Cookies**. Es wird nichts im lokalen Speicher abgelegt, und es gibt keinen Service Worker. Jede Anfrage einer Seite geht an die eigene Domain dieser Website; geprüft, indem jede Seite mit leerem Cache geladen und jede ausgelöste Anfrage aufgezeichnet wurde.",
-        `Was die Website nicht vermeiden kann, ist die Anfrage selbst. Gehostet wird sie von **${site.host.name}** (${site.host.company}, ${site.host.country.de}); wie jeder Webhost erhalten dessen Server die IP-Adresse, die angeforderte URL, den User-Agent des Browsers und den Zeitpunkt jeder Anfrage, um die Seite auszuliefern. Diese Verarbeitung liegt bei ${site.host.name} und erfolgt nach [dessen eigener Datenschutzerklärung](${site.host.privacyUrl}). Die Server stehen in den USA, es handelt sich also um eine Datenübermittlung in ein Drittland.`,
-        "Links, die von der Website wegführen — App Store, Apples Lizenz, Googles Richtlinien — bringen dich zu diesen Unternehmen, die dich dann wie jeden Besucher sehen. Die Website übermittelt dabei einen `strict-origin-when-cross-origin`-Referrer: Sie erfahren, dass du von dieser Domain kommst, aber nicht von welcher Seite. E-Mail-Links öffnen dein eigenes Mailprogramm; übertragen wird erst etwas, wenn du die Nachricht sendest.",
-      ],
+        `Was die Website nicht vermeiden kann, ist die Anfrage selbst. Gehostet wird sie von **${site.host.name}** (${site.host.company}, ${site.host.country.de}); wie jeder Webhost erhalten dessen Server die IP-Adresse, die angeforderte URL, den User-Agent des Browsers und den Zeitpunkt jeder Anfrage, um die Seite auszuliefern. Diese Verarbeitung liegt bei ${site.host.name} und erfolgt nach [dessen eigener Datenschutzerklärung](${site.host.privacyUrl}). Die Server stehen in den USA, es handelt sich also um eine Datenübermittlung in ein Drittland.`
+      ]
     },
     {
       id: "rights",
       h2: "Deine Rechte",
       p: [
-        "Datenschutzgesetze wie die DSGVO geben dir Rechte auf Auskunft, Berichtigung, Datenübertragbarkeit und Löschung der über dich gespeicherten personenbezogenen Daten. Wir speichern keine: Es gibt kein Konto, keinen Server und keinen Datensatz über dich. Das Löschen der App entfernt deinen Tresor vom Gerät, und **Einstellungen → Tresor löschen** entfernt zusätzlich die Schlüsselbund-Einträge.",
-        "Für Daten, die Apple, RevenueCat oder Google infolge von Käufen oder Werbung speichern, handeln diese Unternehmen nach ihren eigenen Richtlinien; ihre eigenen Werkzeuge sind der Weg, diese Rechte auszuüben.",
-        "Vaultic enthält einen Browser mit uneingeschränktem Zugang zum Web und ist im App Store entsprechend eingestuft. Die App richtet sich nicht an Kinder, und wir erheben wissentlich keine personenbezogenen Daten von Kindern.",
-      ],
+        "Bei Supportanfragen erhalten wir deine E-Mail-Adresse, Nachricht und Anhänge. Wir bewahren sie zur Bearbeitung und für Rückfragen auf. Sende keine PINs, Schlüssel oder privaten Medien. Anbieter können Daten auch außerhalb deines Landes verarbeiten, etwa in den USA. Informationen zu Übermittlungen und Schutzmaßnahmen erhältst du auf Anfrage.",
+        "Je nach anwendbarem Recht kannst du Auskunft, Berichtigung, Datenübertragung, Einschränkung oder Löschung verlangen, widersprechen, Einwilligungen widerrufen und dich bei einer Datenschutzaufsicht beschweren. Wende dich an den Support. Wir müssen gegebenenfalls deine Identität prüfen."
+      ]
     },
     {
       id: "contact",
       h2: "Änderungen und Kontakt",
       p: [
+        "Anbieter von Vaultic ist Dejvi Kacollja. Datenschutzanfragen kannst du an die folgende Adresse richten.",
         "Wenn sich diese Erklärung ändert, erscheint die aktualisierte Fassung unter dieser Adresse mit neuem Datum. Wir werden deinen Datenschutz nicht rückwirkend verschlechtern.",
-        `Fragen? Siehe unsere [Hilfeseite](/de/support) oder schreib an [${site.supportEmail}](mailto:${site.supportEmail}).`,
-      ],
-    },
-  ],
+        `Fragen? Siehe unsere [Hilfeseite](/de/support) oder schreib an [${site.supportEmail}](mailto:${site.supportEmail}).`
+      ]
+    }
+  ]
 };
 
 export const terms = {
